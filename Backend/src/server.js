@@ -4,7 +4,6 @@ import dotenv from "dotenv";
 
 import notesRoutes from "./routes/notesRoutes.js";
 import { connectDB } from "./config/db.js";
-import rateLimiter from "./middleware/rateLimiter.js";
 
 dotenv.config();
 //console.log("Redis URL:", process.env.UPSTASH_REDIS_REST_URL);
@@ -22,7 +21,7 @@ app.use(cors({
   allowedHeaders: ["Content-Type"],
 }));
 app.use(express.json()); //this middleware will parse the JSON bodies : req.body
-app.use(rateLimiter);
+
 //this is our simple custom middleware
 
 // app.use((req, res, next) => {
